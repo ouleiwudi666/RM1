@@ -1,0 +1,27 @@
+--cpu Cortex-M3
+"overallcar\startup_stm32f103xb.o"
+"overallcar\main.o"
+"overallcar\gpio.o"
+"overallcar\tim.o"
+"overallcar\usart.o"
+"overallcar\stm32f1xx_it.o"
+"overallcar\stm32f1xx_hal_msp.o"
+"overallcar\stm32f1xx_hal_gpio_ex.o"
+"overallcar\stm32f1xx_hal_tim.o"
+"overallcar\stm32f1xx_hal_tim_ex.o"
+"overallcar\stm32f1xx_hal.o"
+"overallcar\stm32f1xx_hal_rcc.o"
+"overallcar\stm32f1xx_hal_rcc_ex.o"
+"overallcar\stm32f1xx_hal_gpio.o"
+"overallcar\stm32f1xx_hal_dma.o"
+"overallcar\stm32f1xx_hal_cortex.o"
+"overallcar\stm32f1xx_hal_pwr.o"
+"overallcar\stm32f1xx_hal_flash.o"
+"overallcar\stm32f1xx_hal_flash_ex.o"
+"overallcar\stm32f1xx_hal_exti.o"
+"overallcar\stm32f1xx_hal_uart.o"
+"overallcar\system_stm32f1xx.o"
+--strict --scatter "OverallCar\OverallCar.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "OverallCar.map" -o OverallCar\OverallCar.axf

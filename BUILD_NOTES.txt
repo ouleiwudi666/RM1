@@ -1,0 +1,5 @@
+Build notes
+
+The updated main.c and bt.c passed ARM Cortex-M3 Clang syntax checks with the project's STM32 HAL include paths. A full CubeIDE link/build was not run in this environment because the ARM GNU toolchain/newlib sysroot is not installed here.
+
+Please open the project in STM32CubeIDE, run Project -> Clean, then Build Project. Do not flash the old Debug/OverallCar.elf from the original archive; it is not the updated firmware.

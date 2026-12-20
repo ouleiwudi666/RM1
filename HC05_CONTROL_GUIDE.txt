@@ -1,0 +1,40 @@
+HC-05 manual control build - quick guide
+
+Scope
+- Manual Bluetooth control only. Line-following and obstacle-avoidance routines are not started.
+- Keeps the existing motor driver pins, motor PWM channels and servo PWM pin from car_cfg.h.
+- HC-05 remains on USART1 at 9600 baud, 8 data bits, no parity, 1 stop bit.
+
+Phone app setup
+1. Pair the phone with the HC-05 (usual PIN is 1234 or 0000; use the module's actual PIN).
+2. Open a Bluetooth Classic serial terminal app and connect to HC-05.
+3. Set 9600 baud if the app exposes serial settings.
+4. Configure the app to append CR, LF, or CR+LF (Enter) after each sent command.
+
+Commands (uppercase; one command per line)
+F       forward at the current speed
+B       backward at the current speed
+L       left pivot turn: left wheel stopped, right wheel forward
+R       right pivot turn: right wheel stopped, left wheel forward
+S       stop both motors
+V0      stop (sets speed to zero)
+V1..V100 set motor PWM duty percentage; takes effect immediately while moving
+A0..A180 set the existing servo target angle in degrees
+?       show help
+
+Examples
+V30
+F
+V55
+A90
+A45
+S
+
+Important hardware/safety notes
+- Lift the driven wheels off the ground for the first test. Start with V15 or V20.
+- PWM percentage is a requested duty value, not a calibrated vehicle speed in cm/s.
+- The servo command controls the existing servo connected to PB1 / TIM3_CH4. It does not make the car steer by servo; chassis turning remains differential drive using the two motors.
+- The software command range is 0..180 degrees, but the real safe mechanical range depends on the servo and its linkage. Test near 90 degrees first and reduce the range if the linkage binds.
+- Do not power the servo from an MCU GPIO. Use a suitable servo supply and connect its ground to STM32 ground. Check the actual board wiring and voltage ratings before powering.
+- This firmware does not implement RC receiver pairing/protocol decoding. HC-05 Bluetooth control may not satisfy an assessment item that explicitly requires a 2.4 GHz RC transmitter/receiver. Confirm that with the assessor.
+- No Bluetooth disconnect timeout is implemented because the current hardware wiring does not expose a confirmed HC-05 STATE signal. If the link drops while moving, the last motor command may remain active; test in a safe, wheels-raised setup.
